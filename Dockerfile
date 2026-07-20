@@ -10,16 +10,16 @@ RUN corepack enable && \
 # Copy dependency manifests
 COPY package.json yarn.lock tsconfig.json ./
 
-# Install dependencies
+# Install dependencies (no mysql2 needed for lite version)
 RUN yarn --frozen-lockfile --ignore-optional --network-timeout 120000 && \
-    yarn add mysql2 node-cron@3.0.3 --network-timeout 120000
+    yarn add node-cron@3.0.3 --network-timeout 120000
 
 # Copy source code
 COPY src ./src
 COPY scheduler.ts ./
 COPY assets ./assets
 
-# Volume for sync data
+# Volume for config and history data
 VOLUME /app/db
 
 EXPOSE 9610
